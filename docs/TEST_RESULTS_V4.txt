@@ -1,0 +1,13 @@
+ClaimKit v4 local validation (2026-11-28)
+
+PASS: node --check src/main.js
+PASS: node --check src/firebase-ai.js
+PASS: node --test — 29 passed, 0 failed
+
+NOT RUN / BLOCKED:
+- npm install --offline --ignore-scripts: Firebase package not present in local npm cache.
+- npm run build: blocked because Vite dependencies are not installed (vite: not found).
+- package-lock.json: not present in supplied v3 archive; not fabricated.
+- Browser/real-photo IndexedDB roundtrip, actual ZIP download, full offline browser session, screen-reader audit, quota eviction, Firebase/App Check, Chrome Prompt API, local model and cloud model: not run.
+
+This record reports only commands actually executed in this environment.

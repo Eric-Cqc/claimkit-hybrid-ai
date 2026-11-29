@@ -1,0 +1,18 @@
+{
+  "chrome": "158.0.8127.37",
+  "release_a": "88821115ee0d445bfc9d325e37354d0a2bdd0bd4a52cbcb1f62e199a5020c8f6",
+  "release_b": "8624bc125334ab2ef84936fe7085972980e4424170db9cc3f27bc5264eeab4c3",
+  "http_cache_headers": {
+    "/": "no-cache",
+    "/index.html": "no-cache",
+    "/sw.js": "no-cache",
+    "/precache-manifest.json": "no-cache",
+    "/manifest.webmanifest": "no-cache",
+    "/assets/index-BnYBXbbj.css": "public, max-age=31536000, immutable",
+    "/assets/index-BzyLOqmY.js": "public, max-age=31536000, immutable"
+  },
+  "failed_update_state": "redundant",
+  "offline_a_after_failure": true,
+  "offline_b_after_upgrade": true,
+  "incident_retained": true
+}

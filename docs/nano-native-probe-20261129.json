@@ -1,0 +1,12 @@
+{
+  "secure_context": true,
+  "chrome": "158.0.8127.37",
+  "text": "unavailable",
+  "text_and_image": "unavailable",
+  "status": "native-model-not-ready",
+  "product_inference_completed": false,
+  "external_page_attempt_hosts": [],
+  "profile_available_bytes": 14142062592,
+  "disposable_profile": true,
+  "headless": false
+}

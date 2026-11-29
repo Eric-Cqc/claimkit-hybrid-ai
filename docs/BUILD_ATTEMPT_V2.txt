@@ -1,0 +1,5 @@
+Build attempt: `npm run build`
+Result: NOT BUILT. Shell returned exit 127 with `vite: Permission denied`.
+Dependency installation was attempted separately:
+`npm install --no-audit --no-fund --fetch-retries=0 --fetch-timeout=10000`
+Result: FAILED before installation with `EAI_AGAIN` resolving `registry.npmjs.org` (DNS/network unavailable). Therefore no successful production build is claimed.

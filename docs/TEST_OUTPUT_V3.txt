@@ -1,0 +1,146 @@
+
+> claimkit-offline-evidence@0.3.0 test
+> node --test
+
+TAP version 13
+# Subtest: incident defaults to local-only state and retains user fields
+ok 1 - incident defaults to local-only state and retains user fields
+  ---
+  duration_ms: 9.78711
+  type: 'test'
+  ...
+# Subtest: evidence metadata is unconfirmed until reviewed
+ok 2 - evidence metadata is unconfirmed until reviewed
+  ---
+  duration_ms: 0.229253
+  type: 'test'
+  ...
+# Subtest: AI prompt forbids unsupported determinations
+ok 3 - AI prompt forbids unsupported determinations
+  ---
+  duration_ms: 0.245107
+  type: 'test'
+  ...
+# Subtest: AI draft is constrained and always review-required
+ok 4 - AI draft is constrained and always review-required
+  ---
+  duration_ms: 0.308037
+  type: 'test'
+  ...
+# Subtest: manifest excludes binary blobs and carries non-claim disclaimer
+ok 5 - manifest excludes binary blobs and carries non-claim disclaimer
+  ---
+  duration_ms: 1.631881
+  type: 'test'
+  ...
+# Subtest: dangerous filenames cannot create ZIP traversal or nested paths
+ok 6 - dangerous filenames cannot create ZIP traversal or nested paths
+  ---
+  duration_ms: 1.656915
+  type: 'test'
+  ...
+# Subtest: original Blob bytes survive structured clone and match recorded size and SHA-256
+ok 7 - original Blob bytes survive structured clone and match recorded size and SHA-256
+  ---
+  duration_ms: 14.597436
+  type: 'test'
+  ...
+# Subtest: missing original binary is not silently treated as a real file
+ok 8 - missing original binary is not silently treated as a real file
+  ---
+  duration_ms: 0.323258
+  type: 'test'
+  ...
+# Subtest: service worker limits cache to first-party shell/static assets and excludes private/API routes
+ok 9 - service worker limits cache to first-party shell/static assets and excludes private/API routes
+  ---
+  duration_ms: 0.679887
+  type: 'test'
+  ...
+# Subtest: no Google Fonts external import remains
+ok 10 - no Google Fonts external import remains
+  ---
+  duration_ms: 0.163902
+  type: 'test'
+  ...
+# Subtest: cloud consent explicitly names both values sent
+ok 11 - cloud consent explicitly names both values sent
+  ---
+  duration_ms: 0.089783
+  type: 'test'
+  ...
+# Subtest: offline prerequisites are disclosed in the visible application
+ok 12 - offline prerequisites are disclosed in the visible application
+  ---
+  duration_ms: 0.08162
+  type: 'test'
+  ...
+# Subtest: UI never equates registration with readiness and only shows READY after worker handshake
+ok 13 - UI never equates registration with readiness and only shows READY after worker handshake
+  ---
+  duration_ms: 0.204121
+  type: 'test'
+  ...
+# Subtest: missing required build asset fails install and never declares cache ready
+ok 14 - missing required build asset fails install and never declares cache ready
+  ---
+  duration_ms: 10.511142
+  type: 'test'
+  ...
+# Subtest: readiness is not declared while any required asset fetch is still pending
+ok 15 - readiness is not declared while any required asset fetch is still pending
+  ---
+  duration_ms: 11.723126
+  type: 'test'
+  ...
+# Subtest: worker readiness message reports ready only after complete cache verification
+ok 16 - worker readiness message reports ready only after complete cache verification
+  ---
+  duration_ms: 2.03601
+  type: 'test'
+  ...
+# Subtest: tampered or incomplete cache is reported not ready by handshake
+ok 17 - tampered or incomplete cache is reported not ready by handshake
+  ---
+  duration_ms: 1.530077
+  type: 'test'
+  ...
+# Subtest: private evidence and remote origins are excluded from fetch interception
+ok 18 - private evidence and remote origins are excluded from fetch interception
+  ---
+  duration_ms: 1.872541
+  type: 'test'
+  ...
+# Subtest: unsafe paths in the build manifest are rejected before activation
+ok 19 - unsafe paths in the build manifest are rejected before activation
+  ---
+  duration_ms: 1.379485
+  type: 'test'
+  ...
+# Subtest: readiness handshake refuses a worker that is not activated
+ok 20 - readiness handshake refuses a worker that is not activated
+  ---
+  duration_ms: 3.091301
+  type: 'test'
+  ...
+# Subtest: activation refuses an incomplete cache and does not claim clients
+ok 21 - activation refuses an incomplete cache and does not claim clients
+  ---
+  duration_ms: 1.774983
+  type: 'test'
+  ...
+# Subtest: build manifest contains every emitted runtime asset plus HTML and PWA manifest
+ok 22 - build manifest contains every emitted runtime asset plus HTML and PWA manifest
+  ---
+  duration_ms: 0.953814
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 143.619106

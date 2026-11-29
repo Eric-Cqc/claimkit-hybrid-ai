@@ -1,0 +1,86 @@
+
+> claimkit-offline-evidence@0.2.0 test
+> node --test
+
+TAP version 13
+# Subtest: incident defaults to local-only state and retains user fields
+ok 1 - incident defaults to local-only state and retains user fields
+  ---
+  duration_ms: 7.788156
+  type: 'test'
+  ...
+# Subtest: evidence metadata is unconfirmed until reviewed
+ok 2 - evidence metadata is unconfirmed until reviewed
+  ---
+  duration_ms: 0.365019
+  type: 'test'
+  ...
+# Subtest: AI prompt forbids unsupported determinations
+ok 3 - AI prompt forbids unsupported determinations
+  ---
+  duration_ms: 0.544181
+  type: 'test'
+  ...
+# Subtest: AI draft is constrained and always review-required
+ok 4 - AI draft is constrained and always review-required
+  ---
+  duration_ms: 0.463694
+  type: 'test'
+  ...
+# Subtest: manifest excludes binary blobs and carries non-claim disclaimer
+ok 5 - manifest excludes binary blobs and carries non-claim disclaimer
+  ---
+  duration_ms: 0.633424
+  type: 'test'
+  ...
+# Subtest: dangerous filenames cannot create ZIP traversal or nested paths
+ok 6 - dangerous filenames cannot create ZIP traversal or nested paths
+  ---
+  duration_ms: 1.195298
+  type: 'test'
+  ...
+# Subtest: original Blob bytes survive structured clone and match recorded size and SHA-256
+ok 7 - original Blob bytes survive structured clone and match recorded size and SHA-256
+  ---
+  duration_ms: 12.018162
+  type: 'test'
+  ...
+# Subtest: missing original binary is not silently treated as a real file
+ok 8 - missing original binary is not silently treated as a real file
+  ---
+  duration_ms: 0.325909
+  type: 'test'
+  ...
+# Subtest: service worker limits cache to first-party shell/static assets and excludes private/API routes
+ok 9 - service worker limits cache to first-party shell/static assets and excludes private/API routes
+  ---
+  duration_ms: 0.829139
+  type: 'test'
+  ...
+# Subtest: no Google Fonts external import remains
+ok 10 - no Google Fonts external import remains
+  ---
+  duration_ms: 0.256541
+  type: 'test'
+  ...
+# Subtest: cloud consent explicitly names both values sent
+ok 11 - cloud consent explicitly names both values sent
+  ---
+  duration_ms: 0.135408
+  type: 'test'
+  ...
+# Subtest: offline prerequisites are disclosed in the visible application
+ok 12 - offline prerequisites are disclosed in the visible application
+  ---
+  duration_ms: 0.133189
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 132.844335

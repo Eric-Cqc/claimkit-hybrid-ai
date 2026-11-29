@@ -1,0 +1,44 @@
+
+> claimkit-offline-evidence@0.1.0 test
+> node --test
+
+TAP version 13
+# Subtest: incident defaults to local-only state and retains user fields
+ok 1 - incident defaults to local-only state and retains user fields
+  ---
+  duration_ms: 4.614719
+  type: 'test'
+  ...
+# Subtest: evidence metadata is unconfirmed until reviewed
+ok 2 - evidence metadata is unconfirmed until reviewed
+  ---
+  duration_ms: 0.159662
+  type: 'test'
+  ...
+# Subtest: AI prompt forbids unsupported determinations
+ok 3 - AI prompt forbids unsupported determinations
+  ---
+  duration_ms: 0.168243
+  type: 'test'
+  ...
+# Subtest: AI draft is constrained and always review-required
+ok 4 - AI draft is constrained and always review-required
+  ---
+  duration_ms: 0.347908
+  type: 'test'
+  ...
+# Subtest: manifest excludes binary blobs and carries non-claim disclaimer
+ok 5 - manifest excludes binary blobs and carries non-claim disclaimer
+  ---
+  duration_ms: 0.402419
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 100.710671

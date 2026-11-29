@@ -1,0 +1,11 @@
+Command: npm run build
+Exit: 127
+STDOUT:
+
+> claimkit-offline-evidence@0.3.0 build
+> vite build
+
+
+STDERR:
+sh: 1: vite: Permission denied
+

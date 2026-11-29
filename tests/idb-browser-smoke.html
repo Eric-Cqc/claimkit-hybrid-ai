@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><title>ClaimKit IndexedDB Blob smoke test</title><pre id="result">RUNNING</pre>
+<script type="module">
+import { saveIncident, loadIncidents, deleteIncident } from '../src/storage.js';
+const out = document.querySelector('#result');
+try {
+  const payload = new Uint8Array([0, 1, 2, 127, 128, 255, 10, 13, 42]);
+  const blob = new Blob([payload], {type:'application/octet-stream'});
+  await saveIncident({id:'browser-idb-smoke',title:'smoke',items:[{id:'binary',name:'bytes.bin',size:blob.size,type:blob.type,blob}]});
+  const loaded = await loadIncidents();
+  const item = loaded.find(x=>x.id==='browser-idb-smoke').items[0];
+  const actual = new Uint8Array(await item.blob.arrayBuffer());
+  const equal = actual.length===payload.length && actual.every((v,i)=>v===payload[i]);
+  await deleteIncident('browser-idb-smoke');
+  if (!equal) throw new Error('Blob bytes changed during IndexedDB round-trip');
+  out.textContent = 'PASS: real browser IndexedDB write/read/delete preserved exact Blob bytes ('+actual.length+' bytes).';
+  document.title='PASS';
+} catch(e) { out.textContent='FAIL: '+e.stack; document.title='FAIL'; }
+</script>

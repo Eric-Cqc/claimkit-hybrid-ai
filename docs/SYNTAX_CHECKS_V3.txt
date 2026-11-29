@@ -1,0 +1,6 @@
+src/main.js: PASS 
+src/core.js: PASS 
+src/storage.js: PASS 
+src/firebase-ai.js: PASS 
+public/sw.js: PASS 
+vite.config.js: PASS 
