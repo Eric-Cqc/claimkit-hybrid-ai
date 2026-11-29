@@ -52,7 +52,7 @@ export async function verifyEvidenceZip(input) {
     }
     if (item.fileIncluded && item.sha256) {
       const raw = await entry.async('uint8array');
-      const actualHash = await sha256Hex(raw);
+      const actualHash = await sha256Hex(new Blob([raw]));
       if (actualHash !== item.sha256 || (Number.isFinite(item.blobSize) && raw.byteLength !== item.blobSize)) {
         mismatches.push({
           archivePath: item.archivePath,

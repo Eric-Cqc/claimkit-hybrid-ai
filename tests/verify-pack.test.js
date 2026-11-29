@@ -7,7 +7,7 @@ import { verifyEvidenceZip, buildPrivacyBoundaryPreview } from '../src/verify-pa
 async function buildSampleZip(bytes = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 1, 2, 3, 4, 5])) {
   const inc = makeIncident({ id: 'inc-verify-01', title: 'Water Pipe Leak', notes: 'Private homeowner note: policy #998877' });
   const archivePath = safeArchivePath('item-1', 'pipe-photo.png');
-  const hash = await sha256Hex(bytes);
+  const hash = await sha256Hex(new Blob([bytes]));
   inc.items = [
     {
       id: 'item-1',
