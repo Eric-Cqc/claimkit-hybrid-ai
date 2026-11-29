@@ -75,3 +75,7 @@ For the static Firebase Hosting release and offline update check, see [Hosting a
 The prior source already imported and invoked Firebase AI Logic and initialized App Check. This is source integration, not evidence of a configured Firebase project, functioning App Check, model download, or actual inference. The on-device model now uses `ONLY_ON_DEVICE`, declares text and image input, and requires an explicit initialization click before drafting. The optional cloud action remains separate and requires confirmation. In the current no-config Chrome local development test, all AI controls were disabled and an edited synthetic incident title persisted after reload. The development server reported its Service Worker preparation as failed; that does not verify production-build offline readiness. `npm test` passed 32 tests and `npm run build` completed with locally installed Firebase JS SDK 12.19.0. No real credentials, Firebase project, App Check attestation, cloud request, downloaded model, inference, offline AI or external deployment was tested.
 
 Sources: [Firebase hybrid Web guide](https://firebase.google.com/docs/ai-logic/hybrid/web/get-started), [hybrid options](https://firebase.google.com/docs/ai-logic/hybrid/web/configuration-options), [Chrome Prompt API](https://developer.chrome.com/docs/ai/prompt-api).
+
+## System Architecture
+
+![System Architecture](docs/architecture-diagram.png)
