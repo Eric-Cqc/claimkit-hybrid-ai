@@ -169,7 +169,8 @@ $('#tamper-test-btn').onclick=async()=>{
   if(!lastExportedZipBytes)return;
   const loaded=await JSZip.loadAsync(lastExportedZipBytes);
   const manifest=JSON.parse(await loaded.file('manifest.json').async('string'));
-  const target=manifest.items.find(i=>i.fileIncluded&&i.archivePath);
+  const items=(manifest.incident?.items||manifest.items||[]);
+  const target=items.find(i=>i.fileIncluded&&i.archivePath);
   if(!target){renderVerifyResult({valid:false,error:'Add at least one real photo file to test 1-byte binary tamper detection.',mismatches:[],missingFiles:[],unexpectedFiles:[]},'Tamper simulation');return;}
   const orig=await loaded.file(target.archivePath).async('uint8array');
   const flipped=new Uint8Array(orig);flipped[flipped.length-1]^=0xff;

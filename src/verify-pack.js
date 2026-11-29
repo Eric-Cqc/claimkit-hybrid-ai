@@ -36,7 +36,8 @@ export async function verifyEvidenceZip(input) {
     };
   }
 
-  const items = Array.isArray(manifest.items) ? manifest.items : [];
+  const inc = manifest.incident || manifest;
+  const items = Array.isArray(inc.items) ? inc.items : [];
   const declaredPaths = new Set();
   const mismatches = [];
   const missingFiles = [];
@@ -79,8 +80,8 @@ export async function verifyEvidenceZip(input) {
   const valid = mismatches.length === 0 && missingFiles.length === 0 && unexpectedFiles.length === 0;
   return {
     valid,
-    caseId: manifest.incidentId || manifest.id || 'unknown',
-    title: manifest.title || '',
+    caseId: inc.id || manifest.incidentId || 'unknown',
+    title: inc.title || '',
     exportedAt: manifest.exportedAt || '',
     totalChecked: items.length,
     verifiedCount,
