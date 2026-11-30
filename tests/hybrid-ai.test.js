@@ -43,6 +43,7 @@ test('buildReadmeSummary includes integrity hashes and non-claim disclaimer', ()
 test('hybrid orchestrator enforces on-device priority, debug token opt-in, and explicit cloud consent', async () => {
   const ai = await readFile(new URL('../src/firebase-ai.js', import.meta.url), 'utf8');
   assert.ok(ai.includes('VITE_APP_CHECK_DEBUG_TOKEN'));
+  assert.ok(ai.includes('InferenceMode.PREFER_ON_DEVICE'));
   assert.ok(ai.includes('probeNativeModelAvailability'));
   assert.ok(ai.includes('draftHybridPreferOnDevice'));
   assert.ok(ai.includes('Hybrid cloud fallback declined by user'));
