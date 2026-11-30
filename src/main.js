@@ -254,7 +254,8 @@ async function prepareOfflineShell(retryToken=null){
   if(!window.isSecureContext){offlineUi('FAILED','Service Workers require HTTPS or localhost. This page is not in a secure context.',true);return;}
   offlineUi('PREPARING','Registering the app shell. The app is not yet confirmed offline-ready.');
   try{
-    const scriptUrl=retryToken?`/sw.js?retry=${encodeURIComponent(retryToken)}`:'/sw.js';
+    const basePath=(import.meta.env?.BASE_URL||'/').replace(/\/?$/,'/');
+    const scriptUrl=retryToken?`${basePath}sw.js?retry=${encodeURIComponent(retryToken)}`:`${basePath}sw.js`;
     const registration=await navigator.serviceWorker.register(scriptUrl,{updateViaCache:'none'});
     if(registration.installing) await waitForWorker(registration.installing);
     else if(registration.waiting) await waitForWorker(registration.waiting);

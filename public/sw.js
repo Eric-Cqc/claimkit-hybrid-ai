@@ -1,9 +1,10 @@
 /* ClaimKit v4: atomic app-shell precache. Never cache private evidence or remote responses. */
 const CACHE_PREFIX = 'claimkit-shell-';
+const BASE_PATH = '/';
 const RELEASE_ID = 'development';
 const CACHE_NAME = `${CACHE_PREFIX}${RELEASE_ID}`;
-const MANIFEST_URL = '/precache-manifest.json';
-const READY_KEY = '/__claimkit_offline_ready_v4__';
+const MANIFEST_URL = `${BASE_PATH}precache-manifest.json`;
+const READY_KEY = `${BASE_PATH}__claimkit_offline_ready_v4__`;
 const PRIVATE_OR_REMOTE_PATH = /\/(api|evidence|uploads?|storage|firestore|identitytoolkit|securetoken|v1beta|models|generativelanguage|firebaseinstallations|appcheck)(\/|$)/i;
 
 async function readManifest() {
@@ -24,7 +25,7 @@ async function readManifest() {
       throw new Error(`Unsafe or unsupported precache path: ${String(path)}`);
     }
   }
-  if (!assets.includes('/') || !assets.includes('/index.html')) throw new Error('Precache manifest must include / and /index.html');
+  if (!assets.includes(BASE_PATH) || !assets.includes(`${BASE_PATH}index.html`)) throw new Error(`Precache manifest must include ${BASE_PATH} and ${BASE_PATH}index.html`);
   return { ...manifest, assets };
 }
 
@@ -110,7 +111,7 @@ self.addEventListener('fetch', event => {
         const state = await marker.json();
         const missing = await verifyCache(cache, state.assets || []);
         if (missing.length) return Response.error();
-        return (await cache.match('/index.html')) || (await cache.match('/')) || Response.error();
+        return (await cache.match(`${BASE_PATH}index.html`)) || (await cache.match(BASE_PATH)) || Response.error();
       }
     })());
     return;
